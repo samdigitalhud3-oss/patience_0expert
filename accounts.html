@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Reach store owners with rotating message bodies, multiple sending accounts, address checking and no repeat sends.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PATIENCE EXPERT">
+<meta property="og:title" content="PATIENCE EXPERT">
+<meta property="og:description" content="Rotate messages and sending accounts evenly, filter bad addresses, and never email the same person twice.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo-full.png">
+<title>PATIENCE EXPERT — Accounts</title>
+<script src="gate.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="accounts" data-static>
+<main>
+<section class="hero">
+<div class="eyebrow">Operational workspace</div>
+<h2>Accounts</h2>
+<p class="sub">Manage the next move without losing track of anyone.</p>
+<div id="stats"></div>
+</section>
+
+<section class="card">
+  <b class="ct"><svg class="ic" viewBox="0 0 24 24" style="color:var(--brand);vertical-align:-4px;margin-right:8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Your sending accounts</b>
+  <p class="sub" style="margin:8px 0 14px">Add every Gmail address you send from. Sends are shared out evenly between the accounts that are switched on.</p>
+  <div class="note">On a phone, sending opens the Gmail app with the message ready. Gmail composes from the account it is currently on, so if the wrong address shows in the From line, tap it and pick the one the app named for that send.</div>
+  <div class="note">
+    <b style="font-size:12px;letter-spacing:.06em">SEND BUTTON OPENS</b>
+    <div class="row" style="gap:8px;margin:10px 0">
+      <button class="ob" data-act="setOpen" data-v="app" style="flex:0 0 auto">Gmail app</button>
+      <button class="ob" data-act="setOpen" data-v="go" style="flex:0 0 auto">Gmail Go</button>
+      <button class="ob" data-act="setOpen" data-v="browser" style="flex:0 0 auto">Gmail in browser</button>
+    </div>
+    <span>Your choice is remembered. Gmail Go loads faster on some phones; the browser version can target the exact account named for each send.</span>
+  </div>
+  <div class="row" style="flex-wrap:nowrap">
+    <input id="a-email" type="email" placeholder="you@gmail.com" style="min-width:0">
+    <button class="btn p" data-act="addAcc" style="padding:14px 18px;flex:0 0 auto">＋ Add</button>
+  </div>
+  <p class="sub" style="margin:18px 0 8px">Or paste several, one address per line.</p><textarea id="a-bulk" style="min-height:110px" placeholder="you@gmail.com&#10;second@gmail.com"></textarea><button class="btn" data-act="addAccBulk" style="width:100%;margin-top:12px;padding:14px">Add all accounts</button>
+</section>
+
+<section class="card">
+  <b class="ct">Accounts (<span id="acc-count">0</span>)</b>
+  <div id="acc-list"></div>
+  <button class="btn d" data-act="clearAccs" style="width:100%;margin-top:16px;padding:14px">Clear all accounts</button>
+</section>
+
+<section class="card">
+  <b class="ct">Backup account</b>
+  <p class="sub" style="margin:8px 0 14px">If the account whose turn it is has been switched off, the app sends from this one instead, so the run never stops.</p>
+  <div id="bk-box"></div>
+</section>
+</main>
+<div id="toast"></div>
+<script src="shell.js"></script>
+<script src="app.js" defer></script>
+<script src="accounts.js" defer></script>
+</body>
+</html>
